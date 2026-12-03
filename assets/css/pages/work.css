@@ -80,7 +80,7 @@
   text-transform: uppercase;
 }
 
-.work-index-list a {
+.work-index-list > .work-row {
   min-height: 285px;
   display: grid;
   grid-template-columns: 70px 1fr minmax(180px, 24vw) 160px;
@@ -169,8 +169,8 @@
   z-index: 2;
 }
 
-.work-index-list a:hover,
-.work-index-list a:focus-visible {
+.work-index-list > .work-row:hover,
+.work-index-list > .work-row:focus-visible {
   padding-right: 3.5vw;
   padding-left: 3.5vw;
   background: var(--project-hover, var(--ink));

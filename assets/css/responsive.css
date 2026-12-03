@@ -556,7 +556,7 @@
     font-size: clamp(32px, 9.5vw, 78px);
   }
 
-  .work-index-list a {
+  .work-index-list > .work-row {
     min-height: 290px;
     grid-template-columns: 38px 1fr;
     padding: 22px 18px;
