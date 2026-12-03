@@ -112,44 +112,54 @@ body[data-page="home"] .process-steps {
   .project-editorial { padding-inline: 18px; }
 }
 
-/* Inline consent panel leaves the page’s navigation and actions unobstructed. */
+/* Keep consent in the page flow, with readable type and touch-friendly actions. */
 #analytics-consent {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 20px;
-  padding: 8px max(18px, 2.2vw);
+  gap: 12px 24px;
+  padding: 14px max(20px, 2.2vw);
   background: var(--paper);
   color: var(--button-ink);
   border-bottom: 1px solid var(--ink);
-  font-size: 13px;
+  font-size: 17px;
   line-height: 1.45;
 }
 
-#analytics-consent p { margin: 0; }
-#analytics-consent > div { display: flex; flex-wrap: wrap; gap: 8px; }
+#analytics-consent p { flex: 1 1 340px; min-width: 0; margin: 0; }
+#analytics-consent > div { display: flex; flex-wrap: wrap; gap: 10px; }
 #analytics-consent button {
-  min-height: 36px;
-  padding: 5px 12px;
+  min-height: 48px;
+  padding: 8px 18px;
   border: 1px solid var(--button-ink);
   border-radius: 4px;
   background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
   cursor: pointer;
 }
 #analytics-consent button:last-child { background: var(--button-ink); color: var(--paper); }
 #analytics-consent button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+@media (max-width: 600px) {
+  #analytics-consent { display: grid; padding: 14px 18px; font-size: 16px; }
+  #analytics-consent > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr)); }
+  #analytics-consent button { padding-inline: 8px; }
+}
+
 .analytics-preferences {
   justify-self: start;
   align-self: center;
   grid-column: 1 / -1;
-  min-height: 32px;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: transparent;
   text-decoration: underline;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 14px;
 }
 .project-editorial a:focus-visible,
 .project-homepage-scroll:focus-visible { outline-color: var(--acid); }

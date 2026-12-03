@@ -1,5 +1,6 @@
 const PROJECT_FILES = {
   leone: "lavori/leone.html",
+  leoneamerica: "lavori/leoneamerica.html",
   essenza: "lavori/essenza.html",
   poggio: "lavori/poggio-alla-pieve.html",
   analytics: "lavori/analytics.html",
@@ -10,6 +11,10 @@ const PROJECT_ORDER = [
   {
     "slug": "leone",
     "title": "Leone — Ecosistema digitale"
+  },
+  {
+    "slug": "leoneamerica",
+    "title": "LeoneAmerica: dal preventivo alla conferma dell’ordine"
   },
   {
     "slug": "essenza",
@@ -30,11 +35,12 @@ const PROJECT_ORDER = [
 ];
 
 const RELATED_PROJECTS = {
+  leoneamerica: { slug: "leone", label: "Esplora il sito corporate Leone", text: "Il progetto per il mercato italiano: catalogo, formazione e servizi nel sito pubblico." },
   leone: { slug: "essenza", label: "Esplora l’area riservata Essenza / 3Design", text: "Dalla consultazione del sito pubblico alla gestione dei casi e della documentazione." },
   essenza: { slug: "leone", label: "Esplora il sito corporate Leone", text: "Il contesto pubblico di prodotti, formazione e servizi a cui si collega l’area riservata." },
 };
 
-const CORE_PROJECTS = ["leone", "essenza", "poggio", "analytics"];
+const CORE_PROJECTS = ["leone", "leoneamerica", "essenza", "poggio", "analytics"];
 
 const LIFE_BUTTON_SCREENSHOT =
   "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fweb.mc.lilly.com%2FThe_Life_Button.html?w=2000";

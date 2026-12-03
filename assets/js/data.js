@@ -107,6 +107,129 @@ window.CASE_STUDIES = [
   },
   {
     "role": "Product Designer · UX/UI & Front-end",
+    "year": "2026",
+    "team": "Area clienti e gestionale ordini",
+    "category": "Percorsi d’ordine e interfacce operative",
+    "slug": "leoneamerica",
+    "screenshot": "assets/images/leoneamerica/home-cliente.webp",
+    "screenshotWidth": 1440,
+    "screenshotHeight": 710,
+    "screenshotAlt": "Home dimostrativa dell’area clienti LeoneAmerica: ordini, prodotti, documenti e supporto.",
+    "screenshotCaption": "Area clienti LeoneAmerica · Home con account dimostrativo.",
+    "externalUrl": "https://www.leoneamerica.com/",
+    "hoverColor": "#2345bd",
+    "previewLabel": "LEONEAMERICA / ORDINI",
+    "journey": "Area clienti → Preventivo → Verifica staff",
+    "number": "02",
+    "eyebrow": "LeoneAmerica · Area clienti e gestionale B2B",
+    "title": "LeoneAmerica: dal preventivo alla conferma dell’ordine",
+    "sector": "Servizi digitali B2B",
+    "client": "LeoneAmerica",
+    "theme": "leoneamerica",
+    "accent": "#f36a43",
+    "summary": "Dal sito pubblico all’area clienti e al gestionale interno: due viste dello stesso processo, con azioni diverse per chi ordina e per chi gestisce l’ordine.",
+    "responsibilities": "UX/UI e front-end sui percorsi mostrati",
+    "tags": [
+      "Area riservata",
+      "Workflow ordini",
+      "UX/UI",
+      "Front-end"
+    ],
+    "status": "Anteprima dimostrativa",
+    "sections": [
+      {
+        "label": "Contesto",
+        "title": "Due persone, due compiti diversi.",
+        "body": [
+          "Dal sito pubblico si entra nell’area clienti per consultare i prodotti e seguire gli ordini. Nel gestionale interno, invece, lo staff ha bisogno di sapere quali richieste validare, quali preventivi hanno ricevuto risposta e quali pagamenti aspettano una verifica.",
+          "Il caso segue il passaggio tra le due interfacce, concentrandosi sul preventivo e sul pagamento."
+        ]
+      },
+      {
+        "label": "Area clienti",
+        "title": "Mettere le azioni prima dello storico.",
+        "body": [
+          "La home dà accesso a ordini, prodotti, documenti e supporto. In My orders, la sezione Actions required distingue ciò che richiede una risposta dallo storico consultabile: il cliente può aprire il preventivo o segnalare il pagamento senza cercare l’ordine in tutta la lista.",
+          "Numero d’ordine e stato restano filtri dello storico. La stessa schermata risponde così a due bisogni distinti: capire cosa fare oggi e ritrovare un ordine già aperto."
+        ],
+        "screens": [
+          {
+            "src": "assets/images/leoneamerica/my-orders.webp",
+            "alt": "Lista My orders con preventivi da consultare, pagamento da segnalare e filtri dello storico.",
+            "caption": "Area clienti · Azioni richieste separate dallo storico ordini.",
+            "width": 1440,
+            "height": 709
+          }
+        ]
+      },
+      {
+        "label": "Preventivo e pagamento",
+        "title": "Segnalare un pagamento non significa confermarlo.",
+        "emphasis": "non significa confermarlo",
+        "body": [
+          "Nel dettaglio cliente, preventivo, pagamento e articoli richiesti hanno spazi distinti. Il cliente vede il preventivo e, quando previsto dal flusso, può segnalare di aver effettuato il pagamento.",
+          "Lo staff trova la segnalazione nella coda Payments to verify. Solo dopo aver verificato l’incasso può confermare il pagamento. Le due azioni hanno testi diversi perché corrispondono a responsabilità diverse."
+        ],
+        "flow": [
+          [
+            "Segnalazione",
+            "Il cliente comunica che ha effettuato il pagamento."
+          ],
+          [
+            "Verifica",
+            "Lo staff controlla che i fondi siano arrivati."
+          ],
+          [
+            "Conferma",
+            "Solo lo staff aggiorna l’ordine a pagato."
+          ]
+        ],
+        "screens": [
+          {
+            "src": "assets/images/leoneamerica/dettaglio-cliente.webp",
+            "alt": "Dettaglio ordine cliente con sezioni Quote e Payment e pulsante per segnalare il pagamento.",
+            "caption": "Area clienti · Il cliente segnala il pagamento.",
+            "width": 1440,
+            "height": 710
+          },
+          {
+            "src": "assets/images/leoneamerica/verifica-staff.webp",
+            "alt": "Dettaglio nel gestionale staff con pagamento da verificare, avanzamento dell’ordine e azione Mark as paid.",
+            "caption": "Gestionale · Lo staff vede «To verify» e può confermare dopo il controllo.",
+            "width": 1440,
+            "height": 709
+          }
+        ]
+      },
+      {
+        "label": "Gestionale interno",
+        "title": "Una dashboard che parte dal lavoro da fare.",
+        "body": [
+          "La home operativa raggruppa richieste da validare, risposte ai preventivi, pagamenti da verificare e ordini pronti da lavorare o spedire. Le pratiche in attesa del cliente sono separate da quelle su cui lo staff può intervenire subito.",
+          "Le code portano al sottoinsieme pertinente degli ordini. Il dettaglio mantiene visibili stato, articoli e prossima azione senza riportare ogni informazione nella dashboard."
+        ],
+        "screens": [
+          {
+            "src": "assets/images/leoneamerica/dashboard-staff.webp",
+            "alt": "Dashboard operativa dello staff con quattro code e un riquadro separato per gli ordini in attesa del cliente.",
+            "caption": "Gestionale · Le code distinguono le azioni disponibili dalle attese.",
+            "width": 1440,
+            "height": 709
+          }
+        ]
+      },
+      {
+        "label": "Perimetro",
+        "title": "Cosa mostra il case study.",
+        "body": [
+          "Il caso si concentra sulla progettazione delle interfacce e sul lavoro front-end dei percorsi mostrati. Le schermate provengono da anteprime locali e usano nomi, codici e ordini dimostrativi. I due dettagli illustrano situazioni distinte della demo, non lo stesso ordine.",
+          "La pagina non documenta l’attivazione del flusso in produzione né risultati misurati. Il link rimanda al sito pubblico, non al gestionale interno."
+        ]
+      }
+    ]
+  },
+  {
+    "role": "Product Designer · UX/UI & Front-end",
     "year": "",
     "team": "Design/front-end e collega backend",
     "collaborations": "Backend e struttura precedente dell’area 3D",
