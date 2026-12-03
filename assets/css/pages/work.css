@@ -7,11 +7,10 @@
 }
 
 .work-index-hero {
-  min-height: calc(100svh - 86px);
   display: flex;
   flex-direction: column;
-  gap: 0;
-  padding: 24px 2.2vw 40px;
+  gap: 14px;
+  padding: clamp(26px, 3.2vw, 52px) 2.2vw 18px;
 }
 
 .work-index-kicker {
@@ -26,7 +25,7 @@
   max-width: none;
   width: 100%;
   min-width: 0;
-  font-size: var(--hero-display-size);
+  font-size: clamp(42px, 6.7vw, 98px);
   font-weight: 790;
   letter-spacing: -.065em;
   line-height: .98;
@@ -35,7 +34,7 @@
 
 .work-hero-top { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
 .work-hero-top > span { font-family: var(--font-geist-mono), monospace; font-size: 11px; white-space: nowrap; }
-.work-hero-title-row { flex: 0 0 auto; margin-top: auto; padding-block: 0; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.work-hero-title-row { flex: 0 0 auto; padding-block: 0; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
 .work-index-hero h1 > span { background: none; color: inherit; padding: 0; }
 .work-hero-mark { margin-right: .25em; position: relative; isolation: isolate; color: var(--orange); font-size: clamp(100px, 12vw, 172px); line-height: 1; flex-shrink: 0; }
 .work-hero-bottom { margin-bottom: auto; padding-top: 28px; display: flex; justify-content: space-between; align-items: flex-start; gap: 36px; }
@@ -252,7 +251,7 @@
   .work-index-list .work-row { min-height: 0; padding-block: 32px; }
 }
 @media (max-width: 700px) {
-  .work-hero-mark { display: block; position: absolute; top: -86px; right: 12px; font-size: 54px; }
+  .work-hero-mark { display: block; position: absolute; top: -12px; right: 0; font-size: 38px; }
 }
 
 .work-hero-title-row { position: relative; }

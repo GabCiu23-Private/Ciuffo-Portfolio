@@ -4,7 +4,7 @@ window.CASE_STUDIES = [
     "year": "",
     "team": "Marketing, contenuti e sviluppo backend",
     "collaborations": "Priorità aziendali, contenuti e integrazioni",
-    "category": "Product Design · UX/UI · Front-end",
+    "category": "Architettura, catalogo e front-end",
     "slug": "leone",
     "screenshot": "assets/images/leone/homepage-full-wide.jpg",
     "screenshotAlt": "Leone: home page con Leaf Expander nella hero",
@@ -58,23 +58,41 @@ window.CASE_STUDIES = [
           "Le categorie accompagnano dalla panoramica all’approfondimento. Template e componenti condivisi mantengono coerenti navigazione, gerarchie e presentazione dei contenuti.",
           "Per Academy ho organizzato la selezione dei corsi per area e sede, seguita da elenco e pagine di dettaglio."
         ],
-        "media": "leone-navigation",
         "emphasis": "Percorsi diversi"
       },
       {
         "label": "Catalogo",
         "title": "Trovare un prodotto e preparare una richiesta.",
         "body": [
-          "La ricerca nel catalogo PDF restituisce estratti e rimandi alle pagine, mantenendo disponibile la consultazione del documento completo.",
-          "Il percorso di richiesta affianca codici, quantità e note. Ho realizzato l’interfaccia per comporre le righe e conservarle localmente durante la consultazione."
-        ]
+          "Nel catalogo PDF ho reso i risultati ricercabili nel testo: gli estratti aiutano a riconoscere il prodotto e il collegamento porta alla pagina del documento in cui compare.",
+          "Per la richiesta ho progettato e implementato la composizione delle righe, con codice, quantità e note. La selezione resta disponibile nel browser durante la consultazione."
+        ],
+        "flow": [
+          [
+            "Ricerca prodotto",
+            "Cerca un termine nel catalogo e confronta gli estratti dei risultati."
+          ],
+          [
+            "Scheda prodotto",
+            "Apri la pagina di riferimento e leggi le caratteristiche per identificare la variante."
+          ],
+          [
+            "Codice e quantità",
+            "Inserisci il codice nella richiesta, scegli la quantità e verifica le righe."
+          ],
+          [
+            "Richiesta",
+            "Rivedi la selezione, aggiungi eventuali note e prosegui con l’invio."
+          ]
+        ],
+        "media": "leone-navigation"
       },
       {
         "label": "Il mio contributo",
         "title": "Dall’architettura al front-end.",
         "body": [
-          "Ho seguito architettura informativa, UX/UI, componenti e implementazione front-end, collaborando con marketing, referenti dei contenuti e sviluppo backend.",
-          "Il lavoro sull’area privata Essenza / 3Design è approfondito in un progetto dedicato, perché riguarda la gestione dei casi e della documentazione."
+          "Ho progettato l’architettura informativa, i flussi e le interfacce. Ho implementato navigazione, componenti riutilizzabili e front-end del catalogo e del modulo di richiesta.",
+          "Marketing e i referenti aziendali hanno contribuito alle priorità e ai contenuti. Lo sviluppo backend e le integrazioni lato server erano seguiti dal team."
         ]
       },
       {
@@ -92,22 +110,24 @@ window.CASE_STUDIES = [
     "year": "",
     "team": "Design/front-end e collega backend",
     "collaborations": "Backend e struttura precedente dell’area 3D",
-    "category": "Product Design · UX/UI · Front-end",
+    "category": "Flusso dei casi, interfacce e prototipo front-end",
     "slug": "essenza",
-    "screenshot": "assets/images/projects/essenza.jpg",
-    "screenshotAlt": "Essenza: anagrafica di un nuovo paziente",
-    "screenshotCaption": "Prototipo front-end: anagrafica con campi vuoti e account dimostrativo.",
+    "screenshot": "assets/images/essenza/raccolta.webp",
+    "screenshotWidth": 1250,
+    "screenshotHeight": 720,
+    "screenshotAlt": "Essenza: raccolta guidata di radiografie e valori cefalometrici nell’anteprima locale",
+    "screenshotCaption": "Raccolta dei materiali nell’anteprima locale di Essenza.",
     "hoverColor": "#5141a5",
     "previewLabel": "ESSENZA / 3DESIGN",
-    "journey": "Paziente → documentazione → cinque passaggi → note",
+    "journey": "Anagrafica → Raccolta materiali → Riepilogo",
     "number": "02",
-    "eyebrow": "Essenza / 3Design · Area privata",
+    "eyebrow": "Essenza / 3Design · Prototipo front-end",
     "title": "Essenza / 3Design",
     "sector": "Servizi digitali B2B",
     "client": "Leone S.p.A",
     "theme": "essenza",
     "accent": "#ff5a36",
-    "summary": "Un’area riservata per organizzare pazienti, casi e documentazione attraverso una raccolta guidata dei materiali.",
+    "summary": "Un prototipo di area riservata che accompagna dalla scheda del paziente alla raccolta dei materiali e al riepilogo del caso.",
     "responsibilities": "Essenza: progettazione UX/UI e front-end; 3Design: sito e riallineamento UX/UI",
     "tags": [
       "Workflow",
@@ -134,17 +154,53 @@ window.CASE_STUDIES = [
         "label": "Obiettivo",
         "title": "Dare una struttura al lavoro sui casi.",
         "body": [
-          "L’area riunisce pazienti, casi, soluzioni, ticket e ordini. Ho organizzato questi compiti in sezioni riconoscibili, separando la gestione dell’anagrafica dalla documentazione del caso."
+          "Ho separato i dati del paziente dalla documentazione clinica. Un paziente mantiene la propria anagrafica mentre la documentazione può crescere nel tempo con gli aggiornamenti."
         ]
       },
       {
         "label": "Percorso guidato",
-        "title": "Raccogliere i materiali un passaggio alla volta.",
+        "title": "Dall’anagrafica al riepilogo.",
         "body": [
-          "Il percorso distingue radiografie e valori cefalometrici, foto extraorali, foto intraorali, impronte, data e note. Categorie, contatori e indicazioni di avanzamento aiutano a capire quali materiali sono richiesti.",
-          "L’anagrafica del paziente precede la raccolta dei documenti e rimane un compito distinto."
+          "Ho suddiviso la raccolta per tipo di materiale. Etichette, contatori e indicatori di avanzamento rendono visibile ciò che è già presente e ciò che resta da aggiungere.",
+          "Il riepilogo riunisce documenti e note prima di procedere con la richiesta di tutoraggio."
         ],
-        "emphasis": "un passaggio alla volta"
+        "flow": [
+          [
+            "Anagrafica",
+            "Crea la scheda del paziente, separando i dati identificativi dai materiali del caso."
+          ],
+          [
+            "Raccolta materiali",
+            "Aggiungi radiografie, misurazioni, foto intraorali ed extraorali e impronte."
+          ],
+          [
+            "Riepilogo",
+            "Controlla la documentazione e le note che saranno condivise con il tutor."
+          ]
+        ],
+        "screens": [
+          {
+            "src": "assets/images/essenza/anagrafica.webp",
+            "alt": "Essenza, scheda Nuovo paziente con campi vuoti e account dimostrativo",
+            "caption": "Anagrafica · Campi per creare la scheda del paziente.",
+            "width": 1250,
+            "height": 720
+          },
+          {
+            "src": "assets/images/essenza/raccolta.webp",
+            "alt": "Essenza, passaggio Radiografie e valori cefalometrici con i riquadri di caricamento",
+            "caption": "Raccolta materiali · Categorie, avanzamento e spazi per i file.",
+            "width": 1250,
+            "height": 720
+          },
+          {
+            "src": "assets/images/essenza/riepilogo.webp",
+            "alt": "Essenza, schermata Riepilogo e invio di un caso dimostrativo",
+            "caption": "Riepilogo · Dati del paziente dimostrativo e verifica della richiesta prima dell’invio.",
+            "width": 1250,
+            "height": 720
+          }
+        ]
       },
       {
         "label": "Il mio contributo",
@@ -159,8 +215,7 @@ window.CASE_STUDIES = [
         "label": "Stato",
         "title": "Un prototipo per esplorare schermate e passaggi.",
         "body": [
-          "La versione mostrata permette di esplorare il percorso con un account dimostrativo. Creazione del paziente, pagamento e salvataggio sono simulati; il collegamento ai servizi backend è un’attività distinta.",
-          "Il percorso di orientamento alle soluzioni è un prototipo d’interfaccia. Le immagini utilizzano campi vuoti e dati dimostrativi."
+          "Il caso studio documenta un’anteprima front-end. Le schermate mostrano il percorso con dati dimostrativi e consentono di leggere le decisioni di interfaccia."
         ]
       }
     ],
@@ -171,23 +226,25 @@ window.CASE_STUDIES = [
     "year": "",
     "team": "Progetto con confronto iniziale con la struttura",
     "collaborations": "Esigenze operative e contenuti della struttura",
-    "category": "Product Design · UX/UI · Front-end",
+    "category": "Percorsi di richiesta, contenuti e sviluppo del sito",
     "slug": "poggio",
-    "screenshot": "assets/images/projects/poggio.jpg",
-    "screenshotAlt": "Poggio alla Pieve: pagina iniziale",
-    "screenshotCaption": "Schermata della versione locale, in sviluppo.",
+    "screenshot": "assets/images/poggio/home-live.webp",
+    "screenshotWidth": 1250,
+    "screenshotHeight": 712,
+    "screenshotAlt": "Home di Poggio alla Pieve Relais con vista sul borgo e menu Matrimoni, Eventi e Soggiorna",
+    "screenshotCaption": "Home del sito pubblico di Poggio alla Pieve Relais.",
     "hoverColor": "#365844",
     "previewLabel": "POGGIO / ALLA PIEVE",
     "journey": "Matrimoni, eventi o soggiorni → informazioni → richiesta contestualizzata",
     "number": "03",
-    "eyebrow": "Poggio alla Pieve / Hospitality",
+    "eyebrow": "Poggio alla Pieve Relais · Sito online",
     "title": "Poggio alla Pieve",
     "sector": "Hospitality · Eventi e soggiorni",
     "client": "Poggio alla Pieve",
     "theme": "poggio",
     "accent": "#dfff00",
-    "summary": "Percorsi dedicati a matrimoni, eventi e soggiorni, per presentare l’offerta e preparare una richiesta alla struttura.",
-    "responsibilities": "Audit preliminare, struttura dei percorsi, contenuti d’interfaccia e front-end",
+    "summary": "Il sito di un relais toscano, con tre percorsi per scoprire la struttura e inviare una richiesta per un matrimonio, un evento o un soggiorno.",
+    "responsibilities": "Audit, architettura dei percorsi, testi d’interfaccia, sviluppo del sito e implementazione dei form",
     "tags": [
       "Service UX",
       "Architettura informativa",
@@ -221,44 +278,66 @@ window.CASE_STUDIES = [
         "label": "Architettura",
         "title": "Matrimoni, eventi e soggiorni hanno esigenze diverse.",
         "body": [
-          "Ho distinto gli accessi e organizzato i contenuti in base al motivo della visita. Per i matrimoni contano spazi, momenti della giornata, alternativa in caso di pioggia, pernottamento e sopralluogo.",
-          "Per i soggiorni il percorso di richiesta raccoglie date, numero di ospiti e note utili al confronto con la struttura."
+          "Ho separato i percorsi a partire dalle domande di chi visita il sito. Matrimoni racconta spazi, momenti della giornata e alternative in caso di pioggia. Eventi chiarisce quali feste si possono organizzare e come adattare gli ambienti al numero degli invitati.",
+          "Soggiorna presenta appartamenti e suite e accompagna alla richiesta di disponibilità."
         ]
       },
       {
-        "label": "Scelta di servizio",
+        "label": "I form",
         "title": "Preparare il contatto con le informazioni utili.",
         "body": [
-          "I form sono progettati per raccogliere una richiesta contestualizzata, a cui la struttura risponde manualmente.",
-          "Date e preferenze servono ad avviare il confronto: disponibilità e prenotazione vengono confermate dalla struttura, fuori dal sito."
+          "Ogni modulo raccoglie i dettagli che servono alla struttura per rispondere. Il team del relais valuta la richiesta e conferma disponibilità e condizioni nel contatto successivo."
         ],
-        "emphasis": "le informazioni utili"
+        "emphasis": "le informazioni utili",
+        "flow": [
+          [
+            "Matrimoni",
+            "Data desiderata, numero di invitati e dettagli della giornata per preparare il sopralluogo."
+          ],
+          [
+            "Eventi",
+            "Tipo di occasione, data indicativa, numero di invitati e messaggio per valutare spazi e organizzazione."
+          ],
+          [
+            "Soggiorni",
+            "Arrivo, partenza, ospiti e preferenza di alloggio per verificare la disponibilità."
+          ]
+        ],
+        "screens": [
+          {
+            "src": "assets/images/poggio/form-soggiorni-live.webp",
+            "alt": "Modulo pubblico per i soggiorni con campi vuoti per alloggio, arrivo, partenza e ospiti",
+            "caption": "Modulo di disponibilità per i soggiorni, sul sito pubblico.",
+            "width": 1250,
+            "height": 602
+          }
+        ]
       },
       {
         "label": "Il mio contributo",
         "title": "Dai contenuti alle pagine responsive.",
         "body": [
-          "Ho seguito analisi preliminare, struttura dei percorsi, testi d’interfaccia e front-end multipagina, con navigazione, gallerie, FAQ e form dedicati.",
-          "Ho definito anche i requisiti per le fotografie in relazione alle informazioni da comunicare nelle diverse pagine."
+          "Ho analizzato la presenza online, strutturato i percorsi e sviluppato le pagine responsive, le gallerie, le FAQ e i form dedicati.",
+          "Con il relais ho definito esigenze operative, contenuti e fotografie utili per ogni percorso. Ho seguito la pubblicazione del sito."
         ]
       },
       {
         "label": "Stato",
-        "title": "Interfacce realizzate, contenuti e invio da completare.",
+        "title": "Il sito è online.",
         "body": [
-          "Il front-end è in sviluppo. I form mostrano conferme simulate e devono essere collegati all’invio delle richieste. Informazioni e fotografie degli appartamenti sono ancora da completare.",
-          "Gli eventi di analytics sono predisposti; i risultati sulle richieste potranno essere valutati dopo l’attivazione del servizio."
+          "Le pagine e i moduli sono consultabili sul sito pubblico. Un clic indica un’interazione con il sito, una richiesta nasce dall’invio del modulo e una prenotazione dalla conferma della struttura."
         ]
       }
     ],
-    "status": "Front-end in sviluppo"
+    "status": "Online",
+    "externalUrl": "https://www.poggioallapieve.com/"
   },
   {
     "role": "Product Designer · UX/UI & Front-end",
     "year": "",
     "team": "Progetto personale",
     "collaborations": "",
-    "category": "Product Design · UX/UI · Front-end",
+    "category": "Modello eventi, dashboard e tracker",
     "slug": "analytics",
     "screenshot": "assets/images/projects/analytics.jpg",
     "screenshotAlt": "Ciuffo Analytics: dashboard con dati sintetici",
@@ -336,7 +415,7 @@ window.CASE_STUDIES = [
     "year": "",
     "team": "Contesto aziendale Leone",
     "collaborations": "Contenuti e materiali dell’evento",
-    "category": "Product Design · UX/UI · Front-end",
+    "category": "Landing, preregistrazione e interfaccia di campagna",
     "slug": "symposium",
     "screenshot": "assets/images/projects/symposium.jpg",
     "screenshotAlt": "Symposium: landing dell’evento",

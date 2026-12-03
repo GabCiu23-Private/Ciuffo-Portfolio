@@ -29,18 +29,41 @@
     visitor=uuid(localStorage,visitorKey); session=uuid(sessionStorage,sessionKey);
     enabled=true; started=Date.now(); track('page_view');
   }
-  function choose(allow) {
+  function choose(allow, panel, trigger) {
     save(localStorage,preference,allow?'accepted':'rejected');
     if (allow) start(); else { enabled=false;queue=[];remove(localStorage,visitorKey);remove(sessionStorage,sessionKey); }
-    var banner=document.getElementById('analytics-consent');if(banner)banner.remove();
+    panel.remove();
+    if (trigger) trigger.focus({ preventScroll: true });
   }
-  function show() {
-    if(document.getElementById('analytics-consent'))return;
-    var panel=document.createElement('section');panel.id='analytics-consent';panel.setAttribute('aria-label','Preferenze statistiche');
-    panel.style.cssText='position:fixed;bottom:20px;left:20px;right:20px;max-width:560px;padding:20px;background:#fff;color:#171717;border:1px solid #777;border-radius:12px;z-index:10000;box-shadow:0 8px 32px #0003;font:16px/1.5 system-ui;';
-    var p=document.createElement('p');p.textContent='Posso raccogliere statistiche sulle pagine visitate e sui clic per migliorare il portfolio? La scelta è facoltativa e puoi cambiarla in qualsiasi momento. Non raccolgo ciò che scrivi nei moduli.';panel.appendChild(p);
-    ['Rifiuta','Accetta statistiche'].forEach(function(label,i){var b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='font:inherit;margin:8px 12px 0 0;padding:10px 14px;border:1px solid #555;border-radius:6px;background:'+(i?'#171717;color:#fff':'#fff;color:#171717');b.onclick=function(){choose(!!i);};panel.appendChild(b);});
-    document.body.appendChild(panel);
+  function show(trigger) {
+    var existing = document.getElementById('analytics-consent');
+    if (existing) {
+      if (trigger) existing.querySelector('button').focus();
+      return;
+    }
+    var panel = document.createElement('section');
+    panel.id = 'analytics-consent';
+    panel.setAttribute('aria-label', 'Preferenze statistiche');
+    var message = document.createElement('p');
+    message.textContent = 'Posso misurare visite e clic per migliorare il portfolio? Puoi cambiare scelta in fondo alla pagina.';
+    panel.appendChild(message);
+
+    var actions = document.createElement('div');
+    var buttons = ['Rifiuta', 'Accetta statistiche'].map(function (label, index) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.onclick = function () { choose(index === 1, panel, trigger); };
+      actions.appendChild(button);
+      return button;
+    });
+    panel.appendChild(actions);
+    var header = document.querySelector('.site-header');
+    var footer = trigger && trigger.closest('footer');
+    if (footer) footer.before(panel);
+    else if (header) header.after(panel);
+    else document.body.prepend(panel);
+    if (trigger) buttons[0].focus();
   }
   window.CiuffoAnalytics={preferences:show,track:track};
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var href=a.getAttribute('href');var contact=/^(mailto:|tel:|https:\/\/(?:www\.)?linkedin\.com\/in\/)/.test(href);if(contact)track('contact_click');if(contact||a.matches('.action-button,.button,.btn,[data-analytics-cta]'))track('cta_click');});
@@ -49,6 +72,18 @@
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')time();});
   window.addEventListener('pagehide',time);
   window.addEventListener('storage',function(e){if(e.key===preference&&e.newValue!=='accepted'){enabled=false;queue=[];}});
-  function init(){var b=document.createElement('button');b.type='button';b.textContent='Preferenze statistiche';b.style.cssText='font:inherit;background:transparent;color:inherit;border:0;text-decoration:underline;cursor:pointer;padding:12px;';b.onclick=show;var footer=document.querySelector('footer')||document.body;footer.appendChild(b);var consent=read(localStorage,preference);if(consent==='accepted')start();else if(!consent&&!navigator.globalPrivacyControl&&navigator.doNotTrack!=='1')show();}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+  function init() {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'analytics-preferences';
+    button.textContent = 'Preferenze statistiche';
+    button.onclick = function () { show(button); };
+    var footer = document.querySelector('footer') || document.body;
+    footer.appendChild(button);
+
+    var consent = read(localStorage, preference);
+    if (consent === 'accepted') start();
+    else if (!consent && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') show();
+  }
+  if(document.readyState!=='complete')document.addEventListener('DOMContentLoaded',init);else init();
 })();

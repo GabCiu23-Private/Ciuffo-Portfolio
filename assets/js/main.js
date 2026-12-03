@@ -40,14 +40,22 @@ const LIFE_BUTTON_SCREENSHOT =
   "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fweb.mc.lilly.com%2FThe_Life_Button.html?w=2000";
 
 const year = new Date().getFullYear();
+const CV_URL = "cv/Gabriele_Ciuffi_CV.pdf";
+const CONTACT_EMAIL = "gabrieleciuffi00@gmail.com";
 
 function header(home = false) {
   const currentPage = document.body.dataset.page;
   const isWork = currentPage === "work" || currentPage === "case";
   const isProfile = currentPage === "profile";
+  const skipTarget = {
+    home: "#top",
+    work: "#work-introduction",
+    profile: "#profile-introduction",
+    case: `${PROJECT_FILES[document.body.dataset.case]}#project-introduction`,
+  }[currentPage];
 
   return `
-    <a class="skip-link" href="${document.body.dataset.page === "case" ? PROJECT_FILES[document.body.dataset.case] : ""}#main-content">Vai al contenuto</a>
+    <a class="skip-link" href="${skipTarget}">Vai al contenuto</a>
     <header class="${home ? "site-header" : "site-header site-header-inner"}">
       <a class="brand" href="${home ? "#top" : "index.html"}" aria-label="${home ? "Torna all'inizio" : "Torna alla home"}">
         GC<span>®</span>
@@ -61,7 +69,7 @@ function header(home = false) {
         <a href="${home ? "#services" : "index.html#services"}">Approccio</a>
         <a href="profilo.html"${isProfile ? ' aria-current="page"' : ""}>Profilo</a>
         <a href="${home ? "#contact" : "index.html#contact"}">Contatti</a>
-        <a href="cv/Gabriele_Ciuffi.svg" download>CV</a>
+        <a href="${CV_URL}" download aria-label="Scarica il CV in PDF">CV</a>
       </nav>
       <button class="menu-button" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="main-navigation">
         <span>Menu</span>
@@ -75,7 +83,7 @@ function footer() {
     <footer class="case-footer">
       <span>© ${year} Gabriele Ciuffi</span>
       <a href="index.html">Torna alla home ↑</a>
-      <a href="cv/Gabriele_Ciuffi.svg" download>Scarica il CV ↓</a>
+      <a href="${CV_URL}" download>Scarica il CV <span aria-hidden="true">↓</span></a>
       <span>Firenze, Italia</span>
     </footer>
   `;
@@ -89,7 +97,7 @@ function homePage() {
     <main id="main-content">
       ${header(true)}
 
-      <section class="hero" id="top">
+      <section class="hero" id="top" tabindex="-1">
         <h1 class="hero-title" aria-label="Progetto esperienze digitali">
           <span class="title-row title-row-one"><span class="home-title-word"><span class="hero-word-text">PROGETTO</span><span class="asterisk" aria-hidden="true">✳</span></span></span>
           <span class="title-row title-row-two"><span>ESPERIENZE</span></span>
@@ -98,15 +106,17 @@ function homePage() {
         <p class="title-note">UX, UI, business<br>e fattibilità.</p>
         <div class="hero-bottom">
           <div class="hero-intro">
-            <p>Sono Gabriele Ciuffi, Product Designer. Organizzo contenuti e percorsi, progetto interfacce e uso il front-end per trasformarle in esperienze funzionanti.</p>
+            <p class="hero-role">Product Designer · UX/UI & Front-end</p>
+            <p>Sono Gabriele Ciuffi. Progetto siti, aree riservate e strumenti digitali. Seguo il lavoro dai flussi al front-end.</p>
+            <a class="action-button action-button--primary" href="#work">Vedi i progetti <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </section>
 
-      <section class="intro-slice" id="work">
+      <section class="intro-slice" id="work" tabindex="-1">
         <h2>Problemi complessi.<br>Percorsi chiari.</h2>
         ${homeProjectChapters()}
-        <a class="all-work-link action-button action-button--primary" href="lavori.html">Esplora i cinque progetti <span>↗</span></a>
+        <a class="all-work-link action-button action-button--primary" href="lavori.html">Tutti i lavori <span aria-hidden="true">↗</span></a>
       </section>
 
       <section class="numbers" aria-label="Esperienza in numeri">
@@ -116,7 +126,7 @@ function homePage() {
         <div data-reveal><span>8K</span><p>Prodotti gestiti<br>in un ecosistema</p></div>
       </section>
 
-      <section class="services" id="services">
+      <section class="services" id="services" tabindex="-1">
         <div class="section-label">
 
           <span>Dai requisiti all’interfaccia</span>
@@ -176,7 +186,7 @@ function homePage() {
           <p class="eyebrow">Dai compiti delle persone alle scelte d’interfaccia</p>
           <h2 id="portfolio-note-title">Cercare un prodotto e scegliere un corso richiedono percorsi diversi.</h2>
           <p>Nel sito Leone ho distinto prodotti, formazione e servizi, mantenendo navigazione e componenti condivisi. Il progetto racconta come queste scelte hanno preso forma nell’architettura e nelle pagine.</p>
-          <a class="text-link action-button action-button--primary" href="lavori/leone.html#project-section-2">Leggi le scelte di progetto per Leone <span>↗</span></a>
+          <a class="text-link action-button action-button--primary" href="lavori/leone.html#project-section-3">Leggi le scelte di progetto per Leone <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
@@ -194,19 +204,18 @@ function homePage() {
         </div>
       </section>
 
-      <section class="contact" id="contact">
+      <section class="contact" id="contact" tabindex="-1">
         <div class="contact-top"><span>Firenze · Disponibile per nuove opportunità</span></div>
         <h2>
           <span>PARLIAMONE</span>
           <a href="https://www.linkedin.com/in/gabriele-ciuffi-9ba1b7250" target="_blank" rel="noreferrer" aria-label="Apri il profilo LinkedIn di Gabriele Ciuffi">↗</a>
         </h2>
         <div class="contact-bottom">
-          <p>Cerchi un Product Designer con competenze UX/UI e una solida capacità front-end? Sono interessato a opportunità in cui progettare percorsi e interfacce utili, lavorando a stretto contatto con prodotto e sviluppo.</p>
-          <div>
-            <a href="#top">Torna su ↑</a>
-            <a href="https://www.linkedin.com/in/gabriele-ciuffi-9ba1b7250" target="_blank" rel="noreferrer">Scrivimi su LinkedIn ↗</a>
-            <a href="cv/Gabriele_Ciuffi.svg" download>CV ↓</a>
-            <!-- TODO: aggiungere l’email quando sarà disponibile. -->
+          <p>Per opportunità di Product Design trovi il mio percorso nel CV. Se vuoi discutere del tuo sito, scrivimi direttamente.</p>
+          <div class="contact-actions">
+            <a class="action-button action-button--secondary" href="${CV_URL}" download>Scarica il CV <span aria-hidden="true">↓</span></a>
+            <a class="action-button action-button--primary" href="mailto:${CONTACT_EMAIL}">Parliamo del tuo sito <span aria-hidden="true">↗</span></a>
+            <a class="contact-linkedin" href="https://www.linkedin.com/in/gabriele-ciuffi-9ba1b7250" target="_blank" rel="noreferrer">Scrivimi su LinkedIn ↗</a>
           </div>
         </div>
         <footer>
@@ -230,9 +239,9 @@ function profilePage() {
   return `
     <main class="profile-page" id="main-content">
       ${header()}
-      <section class="profile-hero brand-scene brand-scene--hero" data-hero-motion>
+      <section class="profile-hero brand-scene brand-scene--hero" id="profile-introduction" tabindex="-1" data-hero-motion>
         <div class="profile-hero-title-row"><h1>Gabriele Ciuffi.<br><span>Product <em class="brand-emphasis">Designer.</em></span></h1><span class="profile-hero-mark hero-motion-mark" aria-hidden="true"><span class="hero-motion-asterisk" aria-hidden="true">✳</span></span></div>
-        <div class="profile-hero-bottom"><p>Dalla formazione in graphic design al lavoro su siti, servizi e strumenti digitali. Unisco progettazione UX/UI e front-end per seguire le interfacce dalla struttura alla realizzazione.</p><a class="action-button action-button--secondary" href="cv/Gabriele_Ciuffi.svg" download>Scarica il CV ↓</a></div>
+        <div class="profile-hero-bottom"><p>Dalla formazione in graphic design al lavoro su siti, servizi e strumenti digitali. Unisco progettazione UX/UI e front-end per seguire le interfacce dalla struttura alla realizzazione.</p><a class="action-button action-button--secondary" href="${CV_URL}" download>Scarica il CV <span aria-hidden="true">↓</span></a></div>
       </section>
 
       <section class="profile-principles brand-scene brand-scene--band">
@@ -246,7 +255,7 @@ function profilePage() {
           <p>CV / Esperienza</p>
           <h2 id="profile-experience-title">Quattro anni tra <em class="brand-emphasis">design</em> e sviluppo.</h2>
           <p class="profile-cv-summary">In Leone mi occupo dell’ecosistema digitale aziendale. In precedenza ho collaborato con Noé Multimedia su progetti per Eli Lilly e seguito siti e identità visive per aziende e professionisti.</p>
-          <a class="action-button action-button--secondary" href="cv/Gabriele_Ciuffi.svg" download>Scarica il CV ↓</a>
+          <a class="action-button action-button--secondary" href="${CV_URL}" download>Scarica il CV <span aria-hidden="true">↓</span></a>
         </div>
         <div class="profile-facts">
           <span>04 anni di esperienza</span>
@@ -288,8 +297,7 @@ function profilePage() {
         <p>Product Designer — UX/UI & Front-end</p>
         <h2>PARLIAMO DEL<br>PROSSIMO <em class="brand-emphasis">prodotto.</em></h2>
         <a class="action-button action-button--primary" href="https://www.linkedin.com/in/gabriele-ciuffi-9ba1b7250" target="_blank" rel="noreferrer">Parliamone su LinkedIn ↗</a>
-        <a class="action-button action-button--secondary" href="cv/Gabriele_Ciuffi.svg" download>Scarica il CV ↓</a>
-        <!-- TODO: aggiungere l’email quando sarà disponibile. -->
+        <a class="action-button action-button--secondary" href="${CV_URL}" download>Scarica il CV <span aria-hidden="true">↓</span></a>
       </section>
       ${footer()}
     </main>
@@ -297,7 +305,7 @@ function profilePage() {
 }
 
 function homeProjectChapters() {
-  return `<div class="home-work-chapters">${PROJECT_ORDER.map(({ slug }, index) => {
+  return `<div class="home-work-chapters">${CORE_PROJECTS.map((slug, index) => {
     const project = window.CASE_STUDIES.find((item) => item.slug === slug);
     return `<a class="home-work-chapter" data-project="${slug}" href="${PROJECT_FILES[slug]}" aria-labelledby="home-work-${slug}">
       <div class="home-work-copy">
@@ -316,11 +324,11 @@ function projectGallery() {
   return `<div class="project-gallery">${PROJECT_ORDER.map(({ slug }, index) => {
     const project = window.CASE_STUDIES.find((item) => item.slug === slug);
     return `<a class="project-tile project-tile--${slug}" href="${PROJECT_FILES[slug]}">
-      <div class="project-tile-media" aria-hidden="true"><img src="${project.screenshot}" alt="" loading="lazy" width="1400" height="950"></div>
+      <div class="project-tile-media" aria-hidden="true"><img src="${project.screenshot}" alt="" loading="${index < 2 ? "eager" : "lazy"}" width="1400" height="950"></div>
       <div class="project-tile-copy">
-        <span class="project-tile-meta">${index === 0 ? "In evidenza · " : ""}${project.sector}</span>
+        <span class="project-tile-meta">${index < 2 ? "In evidenza · " : ""}${project.slug === "symposium" ? project.status : project.sector}</span>
         <h3>${project.title}</h3>
-        <p>${project.category}</p>
+        <p>${project.responsibilities}</p>
         <span class="project-tile-action">Esplora il progetto <span aria-hidden="true">↗</span></span>
       </div>
     </a>`;
@@ -335,12 +343,11 @@ function workPage() {
   return `
     <main class="work-index" id="main-content">
       ${header()}
-      <section class="work-index-hero brand-scene brand-scene--hero" data-hero-motion>
-        <div class="work-hero-bottom"><p class="work-index-description">Cinque progetti tra siti corporate, aree riservate, dashboard e campagne. Per ciascuno, il problema di partenza, le scelte progettuali e il mio contributo.</p><a class="work-hero-scroll" href="#progetti" aria-label="Esplora i progetti selezionati"><span>Esplora <br>i lavori</span><b aria-hidden="true">↓</b></a></div>
+      <section class="work-index-hero brand-scene brand-scene--hero" id="work-introduction" tabindex="-1" data-hero-motion>
         <div class="work-hero-title-row"><h1>Siti, servizi e<br>strumenti <span><em class="brand-emphasis">digitali.</em></span></h1><span class="work-hero-mark hero-motion-mark" aria-hidden="true"><span class="hero-motion-asterisk" aria-hidden="true">✳</span></span></div>
+        <p class="work-index-description">Dai flussi al front-end. Scelte di progetto e il mio contributo.</p>
       </section>
-      <section class="work-index-list" id="progetti">
-        <div class="work-group-label">Product Design / UX/UI</div>
+      <section class="work-index-list" id="progetti" aria-label="Progetti selezionati">
         ${projectGallery()}
       </section>
       ${footer()}
@@ -364,12 +371,28 @@ function analyticsVisual() {
   `;
 }
 
+function previewFigure({ src, alt, caption, width, height }) {
+  return `<figure class="project-screenshot">
+    <button class="showcase-preview project-screenshot-button" type="button" data-modal-src="${src}" data-modal-alt="${alt}" aria-label="Ingrandisci: ${alt}">
+      <img src="${src}" alt="${alt}" ${width && height ? `width="${width}" height="${height}"` : ""}>
+      <span aria-hidden="true">Ingrandisci schermata ↗</span>
+    </button>
+    <figcaption>${caption}</figcaption>
+  </figure>`;
+}
+
 function projectVisual(project) {
   if (project.slug === "leone") {
     return `<figure class="project-screenshot project-homepage"><div class="project-homepage-scroll" role="region" tabindex="0" aria-label="Home page completa di Leone, scorri per esplorarla" aria-describedby="leone-preview-caption"><img src="assets/images/leone/homepage-full-wide.jpg" alt="Home page completa di Leone con Leaf Expander nella hero, soluzioni cliniche, azienda, ricerca, novità e footer" width="1920" height="4389"></div><figcaption id="leone-preview-caption">Leone.it · Home page completa <span>Scorri nell’anteprima ↓</span></figcaption></figure>`;
   }
   if (project.screenshot) {
-    return `<figure class="project-screenshot"><button class="showcase-preview project-screenshot-button" type="button" data-modal-src="${project.screenshot}" data-modal-alt="${project.screenshotAlt}" aria-label="Ingrandisci la schermata di ${project.title}"><img src="${project.screenshot}" alt="${project.screenshotAlt}" width="1400" height="950"><span aria-hidden="true">Ingrandisci schermata ↗</span></button><figcaption>${project.screenshotCaption}</figcaption></figure>`;
+    return previewFigure({
+      src: project.screenshot,
+      alt: project.screenshotAlt,
+      caption: project.screenshotCaption,
+      width: project.screenshotWidth || 1400,
+      height: project.screenshotHeight || 950,
+    });
   }
   if (project.theme === "analytics") return `<div><p>Visualizzazione illustrativa · Dati dimostrativi</p>${analyticsVisual()}</div>`;
 
@@ -482,6 +505,11 @@ function caseSections(project) {
         <div class="case-section-content">
           <h2>${section.emphasis ? section.title.replace(section.emphasis, `<em class="brand-emphasis">${section.emphasis}</em>`) : section.title}</h2>
           <div class="case-body">${section.body.map((paragraph) => `<p>${paragraph}</p>`).join("")}</div>
+          ${section.flow ? `
+            <ol class="case-flow">
+              ${section.flow.map(([title, detail]) => `<li><strong>${title}</strong><p>${detail}</p></li>`).join("")}
+            </ol>
+          ` : ""}
           ${section.points ? `
             <div class="case-points">
               ${section.points.map((point) => `
@@ -491,6 +519,7 @@ function caseSections(project) {
           ` : ""}
         </div>
       </section>
+      ${section.screens?.length ? `<div class="case-screens">${section.screens.map(previewFigure).join("")}</div>` : ""}
       ${caseMedia(project, index, section)}
     </div>
   `).join("");
@@ -510,6 +539,17 @@ function casePage(slug) {
       ${header()}
 
       <div class="project-editorial">
+        <div class="project-story">
+          <header class="project-introduction brand-scene brand-scene--editorial" id="project-introduction" tabindex="-1">
+            <p class="case-eyebrow">${project.eyebrow}</p>
+            <h1>${project.title}</h1>
+            <p>${project.summary}</p>
+            ${project.externalUrl ? `<a class="case-live-link action-button action-button--secondary" href="${project.externalUrl}" target="_blank" rel="noreferrer">Visita il sito online <span aria-hidden="true">↗</span></a>` : ""}
+          </header>
+          ${project.slug === "essenza" ? "" : `<section class="case-visual visual-${project.theme}" aria-label="Visuale di progetto per ${project.title}">${projectVisual(project)}</section>`}
+          <div class="case-sections">${caseSections(project)}</div>
+          ${RELATED_PROJECTS[project.slug] ? `<section class="project-related brand-scene brand-scene--dark"><p class="project-label">Progetto collegato</p><h2><a href="${PROJECT_FILES[RELATED_PROJECTS[project.slug].slug]}">${RELATED_PROJECTS[project.slug].label} ↗</a></h2><p>${RELATED_PROJECTS[project.slug].text}</p></section>` : ""}
+        </div>
         <aside class="project-facts" aria-label="Informazioni sul progetto">
           <div><span class="project-label">${project.client === "Progetto personale" ? "Contesto" : "Cliente"}</span><p>${project.client}</p></div>
           <div><span class="project-label">Stato</span><p>${project.status}</p></div>
@@ -518,15 +558,8 @@ function casePage(slug) {
           <div class="project-role"><span class="project-label">Il mio ruolo</span><p>${project.responsibilities}</p></div>
           <div><span class="project-label">Team</span><p>${project.team}</p></div>
           ${project.year ? `<div><span class="project-label">Anno</span><p>${project.year}</p></div>` : ""}
-          ${project.externalUrl ? `<a class="case-live-link action-button action-button--secondary" href="${project.externalUrl}" target="_blank" rel="noreferrer">Visita il sito online ↗</a>` : ""}
           <a class="project-back action-button action-button--primary" href="lavori.html">← Tutti i progetti</a>
         </aside>
-        <div class="project-story">
-          <section class="case-visual visual-${project.theme}" aria-label="Visuale di progetto per ${project.title}">${projectVisual(project)}</section>
-          <header class="project-introduction brand-scene brand-scene--editorial" id="project-introduction"><p class="case-eyebrow">${project.eyebrow}</p><h1>${project.title}</h1><p>${project.summary}</p></header>
-          <div class="case-sections">${caseSections(project)}</div>
-          ${RELATED_PROJECTS[project.slug] ? `<section class="project-related brand-scene brand-scene--dark"><p class="project-label">Progetto collegato</p><h2><a href="${PROJECT_FILES[RELATED_PROJECTS[project.slug].slug]}">${RELATED_PROJECTS[project.slug].label} ↗</a></h2><p>${RELATED_PROJECTS[project.slug].text}</p></section>` : ""}
-        </div>
         <nav class="project-index-nav" aria-label="Indice del progetto">
           <a href="${PROJECT_FILES[project.slug]}#project-introduction" aria-label="Vai all’introduzione">${project.screenshot ? `<img src="${project.screenshot}" alt="">` : ""}<span>Panoramica</span></a>
           ${project.sections.map((section, index) => `<a href="${PROJECT_FILES[project.slug]}#project-section-${index + 1}"><span class="project-index-number">${String(index + 1).padStart(2, "0")}</span><span>${section.label}</span></a>`).join("")}
@@ -591,7 +624,18 @@ function initHeader() {
     menuButton.querySelector("span").textContent = open ? "Chiudi" : "Menu";
   });
 
-  nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+  nav.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link || !nav.classList.contains("open")) return;
+    closeMenu();
+
+    const href = link.getAttribute("href");
+    if (href.startsWith("#")) {
+      document.getElementById(href.slice(1))?.focus({ preventScroll: true });
+    } else if (link.hasAttribute("download")) {
+      menuButton.focus();
+    }
+  });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && nav.classList.contains("open")) {
       closeMenu();
@@ -617,6 +661,7 @@ function initImageModal() {
 
   const image = modal.querySelector(".image-modal-stage img");
   const stage = modal.querySelector(".image-modal-stage");
+  const background = [...modal.parentElement.children].filter((element) => element !== modal);
   const resetButton = modal.querySelector("[data-modal-zoom-reset]");
   const focusableSelector = "button, [href], [tabindex]:not([tabindex='-1'])";
   let zoom = 1;
@@ -627,13 +672,15 @@ function initImageModal() {
     modal.classList.remove("is-open");
     document.body.classList.remove("modal-open");
     image.removeAttribute("src");
-    lastTrigger?.focus();
+    background.forEach((element) => { element.inert = false; });
+    lastTrigger?.focus({ preventScroll: true });
   };
 
   const openModal = () => {
     document.body.classList.add("modal-open");
     modal.hidden = false;
     modal.classList.add("is-open");
+    background.forEach((element) => { element.inert = true; });
     modal.querySelector("[data-modal-close]").focus();
   };
 

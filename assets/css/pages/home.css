@@ -143,6 +143,13 @@
   letter-spacing: -.02em;
 }
 
+.hero-intro > .hero-role {
+  margin-bottom: 8px;
+  font-size: clamp(19px, 2vw, 29px);
+  font-weight: 720;
+  line-height: 1.2;
+}
+
 .hero-intro small {
   max-width: 420px;
   display: block;
@@ -1031,12 +1038,18 @@
 
 .contact-bottom > div {
   display: flex;
-  justify-content: flex-end;
-  gap: 3vw;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
   font-family: var(--font-geist-mono), monospace;
   font-size: 10px;
   text-transform: uppercase;
 }
+
+.contact-bottom .action-button { margin: 0; }
+.contact-linkedin { padding: 12px; }
+.contact-bottom .contact-linkedin:focus-visible { outline-offset: 0; }
 
 footer {
   display: grid;

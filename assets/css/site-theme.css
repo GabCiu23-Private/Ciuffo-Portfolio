@@ -64,8 +64,10 @@ body[data-page="home"] .hero > .title-note {
   text-align: right;
 }
 @media (max-width: 900px) {
-  body[data-page="home"] .hero > .title-note { display: block; right: 18px; width: 130px; font-size: 10px; }
-  body[data-page="home"] .hero-title { padding-bottom: 92px; }
+  body[data-page="home"] .hero { min-height: 0; gap: clamp(42px, 8vh, 80px); }
+  body[data-page="home"] .hero-bottom { padding-bottom: 0; }
+  body[data-page="home"] .hero-title { padding: 0 18px 36px; }
+  body[data-page="home"] .hero > .title-note { display: none; }
 }
 
 /* Fixed full-page video canvas, independent of the scrolling document. */
@@ -82,10 +84,6 @@ body[data-page="home"] #main-content > section { background: transparent; }
 /* Contact closes the homepage on a solid dark-gray surface. */
 body[data-page="home"] #main-content > .contact { background: #333333; }
 
-/* Work hero: introductory copy at the top, headline at the lower left. */
-body[data-page="work"] .work-hero-bottom { margin: 0; padding-top: 0; }
-body[data-page="work"] .work-hero-title-row { margin-top: auto; padding-top: 110px; }
-body[data-page="work"] .work-index-hero h1 { text-align: left; }
 
 /* Method copy must stay readable over every frame of the background video. */
 body[data-page="home"] .process-steps p {
@@ -113,3 +111,45 @@ body[data-page="home"] .process-steps {
 @media (max-width: 680px) {
   .project-editorial { padding-inline: 18px; }
 }
+
+/* Inline consent panel leaves the page’s navigation and actions unobstructed. */
+#analytics-consent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 8px max(18px, 2.2vw);
+  background: var(--paper);
+  color: var(--button-ink);
+  border-bottom: 1px solid var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+#analytics-consent p { margin: 0; }
+#analytics-consent > div { display: flex; flex-wrap: wrap; gap: 8px; }
+#analytics-consent button {
+  min-height: 36px;
+  padding: 5px 12px;
+  border: 1px solid var(--button-ink);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+#analytics-consent button:last-child { background: var(--button-ink); color: var(--paper); }
+#analytics-consent button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.analytics-preferences {
+  justify-self: start;
+  align-self: center;
+  grid-column: 1 / -1;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 11px;
+}
+.project-editorial a:focus-visible,
+.project-homepage-scroll:focus-visible { outline-color: var(--acid); }

@@ -55,7 +55,7 @@ function initSiteMotion() {
         ? [{ rotate: '-35deg', scale: '.9' }, { rotate: '145deg', scale: '1' }]
         : object
           ? [{ translate: `0 ${mobile.matches ? 22 : 52}px`, scale: '.94' }, { translate: '0 0', scale: '1' }]
-          : [{ opacity: .35 }, { opacity: 1 }];
+          : [{ opacity: .86 }, { opacity: 1 }];
       const top = element.getBoundingClientRect().top + scrollY;
       const animation = element.animate(frames, { duration: 1000, fill: 'both', easing: 'linear' });
       animation.pause();
