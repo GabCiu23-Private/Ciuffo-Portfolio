@@ -108,8 +108,8 @@ window.CASE_STUDIES = [
   {
     "role": "Product Designer · UX/UI & Front-end",
     "year": "2026",
-    "team": "Progetto sviluppato da zero in collaborazione con un collega",
-    "category": "Percorsi d’ordine e interfacce operative",
+    "team": "Team di due persone",
+    "category": "Area riservata per i clienti e gestionale ordini per lo staff",
     "slug": "leoneamerica",
     "screenshot": "assets/images/leoneamerica/home-cliente.webp",
     "screenshotWidth": 1440,
@@ -122,13 +122,13 @@ window.CASE_STUDIES = [
     "journey": "Area clienti → Preventivo → Verifica staff",
     "number": "02",
     "eyebrow": "LeoneAmerica · Area clienti e gestionale B2B",
-    "title": "LeoneAmerica: dal preventivo alla conferma dell’ordine",
+    "title": "LeoneAmerica: area riservata e gestione ordini",
     "sector": "Servizi digitali B2B",
     "client": "LeoneAmerica",
     "theme": "leoneamerica",
     "accent": "#f36a43",
-    "summary": "Dal sito pubblico all’area clienti e al gestionale interno: due viste dello stesso processo, con azioni diverse per chi ordina e per chi gestisce l’ordine.",
-    "responsibilities": "Progettazione UX/UI e front-end di una piattaforma costruita da zero con un collega",
+    "summary": "I clienti consultano preventivi e seguono gli ordini nell’area riservata. Lo staff gestisce le richieste e verifica i pagamenti nel gestionale interno.",
+    "responsibilities": "Progettazione UX/UI e sviluppo front-end",
     "tags": [
       "Area riservata",
       "Workflow ordini",
@@ -142,7 +142,7 @@ window.CASE_STUDIES = [
         "title": "Due persone, due compiti diversi.",
         "body": [
           "Dal sito pubblico si entra nell’area clienti per consultare i prodotti e seguire gli ordini. Nel gestionale interno, invece, lo staff ha bisogno di sapere quali richieste validare, quali preventivi hanno ricevuto risposta e quali pagamenti aspettano una verifica.",
-          "Abbiamo costruito da zero l’area clienti e il gestionale ordini lavorando in due. Il preventivo e il pagamento sono il filo conduttore di questo case study."
+          "Ho seguito la progettazione UX/UI e il front-end fin dall’inizio. Il lavoro con un collega ha riguardato sia l’area riservata sia il gestionale ordini. Qui racconto come abbiamo organizzato il passaggio dal preventivo alla verifica del pagamento."
         ]
       },
       {
@@ -222,7 +222,7 @@ window.CASE_STUDIES = [
         "label": "Perimetro",
         "title": "Cosa mostra il case study.",
         "body": [
-          "Il mio contributo ha riguardato la progettazione UX/UI e il front-end della piattaforma, sviluppata insieme a un collega fin dall’inizio. Le schermate provengono da anteprime locali e usano nomi, codici e ordini dimostrativi. I due dettagli illustrano situazioni distinte della demo, non lo stesso ordine.",
+          "Le schermate usano nomi, codici e ordini dimostrativi. I due dettagli mostrano ordini diversi.",
           "La pagina non documenta l’attivazione del flusso in produzione né risultati misurati. Il link rimanda al sito pubblico, non al gestionale interno."
         ]
       }

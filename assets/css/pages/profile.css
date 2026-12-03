@@ -95,18 +95,24 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   margin: 100px 0 0 33.333%;
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
+  --facts-line: rgba(16, 16, 16, .28);
+  background: var(--acid);
+  color: #101010;
+  border-top: 1px solid var(--facts-line);
+  border-left: 1px solid var(--facts-line);
 }
 
 .profile-facts span {
-  min-height: 120px;
-  padding: 18px;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  min-height: 96px;
+  padding: 20px;
+  border-right: 1px solid var(--facts-line);
+  border-bottom: 1px solid var(--facts-line);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 9px;
-  text-transform: uppercase;
+  font-size: clamp(14px, 1.1vw, 17px);
+  font-weight: 600;
+  line-height: 1.45;
 }
 
 .profile-skills {
@@ -231,12 +237,12 @@
 .profile-skills-heading > span { font-size: 90px; line-height: 1; color: var(--acid); }
 .profile-skills-section .profile-skills { margin-top: 60px; border-color: rgba(240,238,231,.3); }
 .profile-skills-section .profile-skills > div { min-height: 230px; border-color: rgba(240,238,231,.3); }
-.profile-facts { background: var(--acid); }
 .profile-contact { min-height: 65svh; }
 .profile-contact h2 { font-size: clamp(44px, 6.5vw, 96px); line-height: 1; letter-spacing: -.055em; }
 .profile-contact a.action-button--primary { --button-bg: var(--ink); --button-color: var(--paper); --button-border: var(--ink); }
 .profile-contact a.action-button--primary:hover { --button-bg: var(--paper); --button-color: var(--ink); --button-border: var(--paper); }
 @media (max-width: 900px) {
+  .profile-facts span { min-height: 0; padding: 16px 18px; }
   .profile-hero { min-height: calc(100svh - 70px); }
   .profile-hero-title-row { position: relative; }
   .profile-hero-mark { position: absolute; top: -86px; right: 12px; font-size: 54px; }
